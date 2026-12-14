@@ -395,6 +395,26 @@ func TestCustomerValidation(t *testing.T) {
 		assert.NoError(t, err)
 	})
 
+	t.Run("customer name not required for NFCe", func(t *testing.T) {
+		inv := validCalculatedInvoice(t)
+		inv.SetTags(tax.TagSimplified)
+		inv.Tax.Ext = inv.Tax.Ext.Set(addon.ExtKeyPresence, addon.PresenceInPerson)
+		inv.Customer = &org.Party{
+			TaxID: &tax.Identity{Country: "BR", Code: "39053344705"},
+		}
+		require.NoError(t, inv.Calculate())
+		assert.Equal(t, addon.ModelNFCe, inv.Tax.GetExt(addon.ExtKeyModel))
+		err := rules.Validate(inv)
+		assert.NoError(t, err)
+	})
+
+	t.Run("customer name required for NFe", func(t *testing.T) {
+		inv := validCalculatedInvoice(t)
+		inv.Customer.Name = ""
+		err := rules.Validate(inv)
+		assert.ErrorContains(t, err, "[GOBL-BILL-INVOICE-07]")
+	})
+
 	t.Run("validates customer tax ID required", func(t *testing.T) {
 		inv := validCalculatedInvoice(t)
 		inv.Customer.TaxID = nil

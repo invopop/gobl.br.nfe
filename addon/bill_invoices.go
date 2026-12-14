@@ -136,6 +136,11 @@ func billInvoiceRules() *rules.Set {
 				),
 			),
 		),
+		// Customer: the name (xNome, E04) is optional on NFC-e, even with a tax ID
+		rules.When(
+			is.Func("invoice is NFCe", invoiceIsNFCe),
+			rules.Ignore("GOBL-BILL-INVOICE-07"),
+		),
 		// Customer: general party validation when present
 		rules.Field("customer",
 			rules.When(
