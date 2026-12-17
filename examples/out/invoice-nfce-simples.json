@@ -4,7 +4,7 @@
 		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
 		"dig": {
 			"alg": "sha256",
-			"val": "c1b65fb9c8ab949f937747b520dca797398d0768b065384c9311484e34486746"
+			"val": "545b623e49a1b80d737fb3ee244667189475f5d24ef18e718b049deca7944fd6"
 		}
 	},
 	"doc": {
@@ -24,6 +24,7 @@
 		"currency": "BRL",
 		"tax": {
 			"ext": {
+				"br-nfe-final-consumer": "1",
 				"br-nfe-model": "65",
 				"br-nfe-operation-type": "1",
 				"br-nfe-presence": "1",

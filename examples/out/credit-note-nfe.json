@@ -4,7 +4,7 @@
 		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
 		"dig": {
 			"alg": "sha256",
-			"val": "ebc90441a9a03a3027a295057bb021723e994109a792442ab82ed92f1b0a6d90"
+			"val": "0195208e9cbf8bc33137409cfcdaa13454b5b4a56dd1a13b4168c66b2715cd32"
 		}
 	},
 	"doc": {
@@ -37,6 +37,7 @@
 		"tax": {
 			"ext": {
 				"br-nfe-credit-note-type": "04",
+				"br-nfe-final-consumer": "0",
 				"br-nfe-model": "55",
 				"br-nfe-operation-type": "1",
 				"br-nfe-presence": "1",
