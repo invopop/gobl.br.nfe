@@ -21,6 +21,8 @@ const (
 	ExtKeyICMSOrigin      = "br-nfe-icms-origin"
 	ExtKeyPISCST          = "br-nfe-pis-cst"
 	ExtKeyCOFINSCST       = "br-nfe-cofins-cst"
+	ExtKeyTaxStatus       = "br-nfe-tax-status"
+	ExtKeyTaxClass        = "br-nfe-tax-class"
 	ExtKeyPurpose         = "br-nfe-purpose"
 	ExtKeyOperationType   = "br-nfe-operation-type"
 	ExtKeyCreditNoteType  = "br-nfe-credit-note-type"
@@ -1477,6 +1479,66 @@ var extensions = []*cbc.Definition{
 				ContentType: "application/pdf",
 			},
 		},
+	},
+	{
+		Key: ExtKeyTaxStatus,
+		Name: i18n.String{
+			i18n.EN: "IBS/CBS Tax Status Code (CST)",
+			i18n.PT: "Código de Situação Tributária do IBS/CBS (CST)",
+		},
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				Indicates the tax status of the operation for the determination of the IBS and CBS
+				taxes.
+
+				Maps to the ~CST~ field in the NF-e and NFC-e layout.
+
+				List of possible values:
+
+				* https://dfe-portal.svrs.rs.gov.br/DFE/ClassificacaoTributaria
+			`),
+		},
+		Sources: []*cbc.Source{
+			{
+				Title: i18n.String{
+					i18n.EN: "Technical Report RT 2025.002 - CST and cClassTrib Tables IBS/CBS",
+					i18n.PT: "Informe Técnico RT 2025.002 - Tabelas CST e cClassTrib IBS/CBS",
+				},
+				URL:         "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=WYEtloOC2CQ=",
+				ContentType: "application/pdf",
+			},
+		},
+		Pattern: `^\d{3}$`,
+	},
+	{
+		Key: ExtKeyTaxClass,
+		Name: i18n.String{
+			i18n.EN: "IBS/CBS Tax Classification Code",
+			i18n.PT: "Código de Classificação Tributária do IBS/CBS",
+		},
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				Indicates the tax classification code for the determination of the IBS and CBS
+				taxes.
+
+				Maps to the ~cClassTrib~ field in the NF-e and NFC-e layout.
+
+				List of possible values:
+
+				* https://dfe-portal.svrs.rs.gov.br/DFE/ClassificacaoTributaria
+			`),
+		},
+		Sources: []*cbc.Source{
+			{
+				Title: i18n.String{
+					i18n.EN: "Technical Report RT 2025.002 - CST and cClassTrib Tables IBS/CBS",
+					i18n.PT: "Informe Técnico RT 2025.002 - Tabelas CST e cClassTrib IBS/CBS",
+				},
+				URL:         "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=WYEtloOC2CQ=",
+				ContentType: "application/pdf",
+			},
+		},
+		Pattern: `^\d{6}$`,
 	},
 	{
 		Key: ExtKeyPurpose,
