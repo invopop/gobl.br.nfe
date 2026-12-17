@@ -25,6 +25,7 @@ const (
 	ExtKeyOperationType   = "br-nfe-operation-type"
 	ExtKeyCreditNoteType  = "br-nfe-credit-note-type"
 	ExtKeyDebitNoteType   = "br-nfe-debit-note-type"
+	ExtKeyFinalConsumer   = "br-nfe-final-consumer"
 )
 
 // Model Codes
@@ -65,6 +66,12 @@ const (
 	StateRegIndTaxpayer    cbc.Code = "1"
 	StateRegIndExempt      cbc.Code = "2"
 	StateRegIndNonTaxpayer cbc.Code = "9"
+)
+
+// Final Consumer Indicator Codes
+const (
+	FinalConsumerNo  cbc.Code = "0"
+	FinalConsumerYes cbc.Code = "1"
 )
 
 var extensions = []*cbc.Definition{
@@ -584,6 +591,48 @@ var extensions = []*cbc.Definition{
 						Customer that is not an ICMS taxpayer, which may or may not
 						have a state registration (IE).
 					`),
+				},
+			},
+		},
+		Sources: []*cbc.Source{
+			{
+				Title: i18n.String{
+					i18n.EN: "Taxpayer Guidance Manual v7.0 - Annex I – Layout and Validation Rules for NF-e and NFC-e",
+					i18n.PT: "Manual de Orientação ao Contribuinte v7.0 - Anexo I – Leiaute e Regras de Validação da NF-e e da NFC-e",
+				},
+				URL:         "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=J%20I%20v4eN00E=",
+				ContentType: "application/pdf",
+			},
+		},
+	},
+	{
+		Key: ExtKeyFinalConsumer,
+		Name: i18n.String{
+			i18n.EN: "Final Consumer Indicator",
+			i18n.PT: "Indicador de Operação com Consumidor Final",
+		},
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				Indicates whether the invoice is an operation with a final consumer
+				(SEFAZ field ~indFinal~, B25a). If not provided, GOBL sets it during
+				normalization: ~1~ for NFC-e documents and ~0~ for NF-e documents.
+				Set it to ~1~ explicitly for NF-e documents issued to a final
+				consumer, such as a non-taxpayer customer.
+			`),
+		},
+		Values: []*cbc.Definition{
+			{
+				Code: FinalConsumerNo,
+				Name: i18n.String{
+					i18n.EN: "Normal",
+					i18n.PT: "Normal",
+				},
+			},
+			{
+				Code: FinalConsumerYes,
+				Name: i18n.String{
+					i18n.EN: "Final consumer",
+					i18n.PT: "Consumidor final",
 				},
 			},
 		},

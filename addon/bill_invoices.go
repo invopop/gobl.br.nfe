@@ -44,6 +44,7 @@ func normalizeInvoice(inv *bill.Invoice) {
 	if inv.Customer != nil {
 		inv.Customer.Ext = inv.Customer.Ext.SetIfEmpty(ExtKeyStateRegInd, defaultStateRegInd(inv))
 	}
+	inv.Tax.Ext = inv.Tax.Ext.SetIfEmpty(ExtKeyFinalConsumer, defaultFinalConsumer(inv))
 }
 
 // normalizeInvoiceModel sets the fiscal document model from the invoice tags: NFC-e (65)
@@ -70,6 +71,14 @@ func defaultStateRegInd(inv *bill.Invoice) cbc.Code {
 		return StateRegIndTaxpayer
 	}
 	return StateRegIndNonTaxpayer
+}
+
+// defaultFinalConsumer determines the default final consumer indicator of the invoice.
+func defaultFinalConsumer(inv *bill.Invoice) cbc.Code {
+	if invoiceIsNFCe(inv) {
+		return FinalConsumerYes
+	}
+	return FinalConsumerNo
 }
 
 func billInvoiceRules() *rules.Set {
@@ -246,6 +255,9 @@ func billInvoiceRules() *rules.Set {
 				),
 				rules.Assert("47", fmt.Sprintf("'%s' extension, when set, must be a valid code", ExtKeyOperationType),
 					tax.ExtensionHasValidCode(ExtKeyOperationType),
+				),
+				rules.Assert("54", fmt.Sprintf("'%s' extension, when set, must be a valid code", ExtKeyFinalConsumer),
+					tax.ExtensionHasValidCode(ExtKeyFinalConsumer),
 				),
 				rules.When(
 					is.Func("NFe model", modelIsNFe),

@@ -702,6 +702,48 @@ func TestCustomerStateRegIndNormalization(t *testing.T) {
 	})
 }
 
+func TestFinalConsumerNormalization(t *testing.T) {
+	t.Run("defaults to final consumer for NFC-e", func(t *testing.T) {
+		inv := validInvoice()
+		inv.SetTags(tax.TagSimplified)
+		inv.Customer = nil
+		require.NoError(t, inv.Calculate())
+		assert.Equal(t, addon.FinalConsumerYes, inv.Tax.GetExt(addon.ExtKeyFinalConsumer))
+	})
+
+	t.Run("defaults to not final consumer for NF-e", func(t *testing.T) {
+		inv := validInvoice()
+		require.NoError(t, inv.Calculate())
+		assert.Equal(t, addon.FinalConsumerNo, inv.Tax.GetExt(addon.ExtKeyFinalConsumer))
+	})
+
+	t.Run("does not override an existing value", func(t *testing.T) {
+		inv := validInvoice()
+		inv.Tax.Ext = inv.Tax.Ext.Set(addon.ExtKeyFinalConsumer, addon.FinalConsumerYes)
+		require.NoError(t, inv.Calculate())
+		assert.Equal(t, addon.FinalConsumerYes, inv.Tax.GetExt(addon.ExtKeyFinalConsumer))
+	})
+}
+
+func TestFinalConsumerValidation(t *testing.T) {
+	t.Run("is optional", func(t *testing.T) {
+		inv := validCalculatedInvoice(t)
+		inv.Tax.Ext = inv.Tax.Ext.Delete(addon.ExtKeyFinalConsumer)
+		assert.NoError(t, rules.Validate(inv))
+	})
+
+	t.Run("validates the extension code", func(t *testing.T) {
+		inv := validCalculatedInvoice(t)
+		for _, code := range []cbc.Code{addon.FinalConsumerNo, addon.FinalConsumerYes} {
+			inv.Tax.Ext = inv.Tax.Ext.Set(addon.ExtKeyFinalConsumer, code)
+			assert.NoError(t, rules.Validate(inv))
+		}
+
+		inv.Tax.Ext = inv.Tax.Ext.Set(addon.ExtKeyFinalConsumer, "2")
+		assert.ErrorContains(t, rules.Validate(inv), "'br-nfe-final-consumer' extension, when set, must be a valid code")
+	})
+}
+
 func TestAddressCountryValidation(t *testing.T) {
 	t.Run("supplier address requires a country", func(t *testing.T) {
 		inv := validCalculatedInvoice(t)
