@@ -43,6 +43,7 @@ func init() {
 		billLineRules(),
 		taxComboRules(),
 		identityRules(),
+		orgItemRules(),
 		orgPartyRules(),
 		payInstructionsRules(),
 		payAdvanceRules(),
