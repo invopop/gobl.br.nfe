@@ -4,7 +4,7 @@
 		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
 		"dig": {
 			"alg": "sha256",
-			"val": "7ca6feb1fdf3c1b474d8c50ea5a75f321f039ae26e803d409f24ddae85445990"
+			"val": "bfe5431d723218e45248f628f0e7cacaf29f77511a654bcbbc0b082de52db5b0"
 		}
 	},
 	"doc": {
@@ -17,7 +17,7 @@
 		"type": "standard",
 		"series": "1",
 		"code": "2049",
-		"issue_date": "2024-11-20",
+		"issue_date": "2026-12-28",
 		"currency": "BRL",
 		"tax": {
 			"ext": {
@@ -103,7 +103,11 @@
 						}
 					],
 					"price": "450.00",
-					"unit": "piece"
+					"unit": "piece",
+					"ext": {
+						"br-nfe-tax-class": "000001",
+						"br-nfe-tax-status": "000"
+					}
 				},
 				"sum": "4500.00",
 				"taxes": [

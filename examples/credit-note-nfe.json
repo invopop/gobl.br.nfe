@@ -7,13 +7,13 @@
   "type": "credit-note",
   "series": "1",
   "code": "55",
-  "issue_date": "2024-11-25",
+  "issue_date": "2026-12-29",
   "currency": "BRL",
   "tax": {
     "ext": {
       "br-nfe-presence": "1",
       "br-nfe-purpose": "5",
-      "br-nfe-operation-type": "1",
+      "br-nfe-operation-type": "0",
       "br-nfe-credit-note-type": "04"
     }
   },
@@ -23,11 +23,11 @@
       "type": "standard",
       "series": "1",
       "code": "2049",
-      "issue_date": "2024-11-20",
+      "issue_date": "2026-12-28",
       "stamps": [
         {
           "prv": "sefaz-key",
-          "val": "31241118069577000115550010000020491000000017"
+          "val": "31261218069577000115550010000020491000000012"
         }
       ]
     }
@@ -105,7 +105,11 @@
           }
         ],
         "price": "450.00",
-        "unit": "piece"
+        "unit": "piece",
+        "ext": {
+          "br-nfe-tax-status": "000",
+          "br-nfe-tax-class": "000001"
+        }
       },
       "taxes": [
         {
@@ -122,7 +126,7 @@
         }
       ],
       "ext": {
-        "br-nfe-cfop": "6102"
+        "br-nfe-cfop": "2949"
       }
     }
   ],
@@ -134,7 +138,7 @@
   "notes": [
     {
       "key": "reason",
-      "text": "Redução de valor referente à nota fiscal de venda"
+      "text": "Redução de valores ou quantidades"
     }
   ]
 }
