@@ -21,6 +21,9 @@ const (
 	ExtKeyICMSOrigin      = "br-nfe-icms-origin"
 	ExtKeyPISCST          = "br-nfe-pis-cst"
 	ExtKeyCOFINSCST       = "br-nfe-cofins-cst"
+	ExtKeyTaxStatus       = "br-nfe-tax-status"
+	ExtKeyTaxClass        = "br-nfe-tax-class"
+	ExtKeySimplesActivity = "br-nfe-simples-activity"
 	ExtKeyPurpose         = "br-nfe-purpose"
 	ExtKeyOperationType   = "br-nfe-operation-type"
 	ExtKeyCreditNoteType  = "br-nfe-credit-note-type"
@@ -1474,6 +1477,128 @@ var extensions = []*cbc.Definition{
 					i18n.PT: "Manual de Orientação ao Contribuinte v7.0 - Anexo I – Leiaute e Regras de Validação da NF-e e da NFC-e",
 				},
 				URL:         "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=J%20I%20v4eN00E=",
+				ContentType: "application/pdf",
+			},
+		},
+	},
+	{
+		Key: ExtKeyTaxStatus,
+		Name: i18n.String{
+			i18n.EN: "IBS/CBS Tax Status Code (CST)",
+			i18n.PT: "Código de Situação Tributária do IBS/CBS (CST)",
+		},
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				Indicates the tax status of the operation for the determination of the IBS and CBS
+				taxes.
+
+				Maps to the ~CST~ field in the NF-e and NFC-e layout.
+
+				List of possible values:
+
+				* https://dfe-portal.svrs.rs.gov.br/DFE/ClassificacaoTributaria
+			`),
+		},
+		Sources: []*cbc.Source{
+			{
+				Title: i18n.String{
+					i18n.EN: "Technical Report RT 2025.002 - CST and cClassTrib Tables IBS/CBS",
+					i18n.PT: "Informe Técnico RT 2025.002 - Tabelas CST e cClassTrib IBS/CBS",
+				},
+				URL:         "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=WYEtloOC2CQ=",
+				ContentType: "application/pdf",
+			},
+		},
+		Pattern: `^\d{3}$`,
+	},
+	{
+		Key: ExtKeyTaxClass,
+		Name: i18n.String{
+			i18n.EN: "IBS/CBS Tax Classification Code",
+			i18n.PT: "Código de Classificação Tributária do IBS/CBS",
+		},
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				Indicates the tax classification code for the determination of the IBS and CBS
+				taxes.
+
+				Maps to the ~cClassTrib~ field in the NF-e and NFC-e layout.
+
+				List of possible values:
+
+				* https://dfe-portal.svrs.rs.gov.br/DFE/ClassificacaoTributaria
+			`),
+		},
+		Sources: []*cbc.Source{
+			{
+				Title: i18n.String{
+					i18n.EN: "Technical Report RT 2025.002 - CST and cClassTrib Tables IBS/CBS",
+					i18n.PT: "Informe Técnico RT 2025.002 - Tabelas CST e cClassTrib IBS/CBS",
+				},
+				URL:         "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=WYEtloOC2CQ=",
+				ContentType: "application/pdf",
+			},
+		},
+		Pattern: `^\d{6}$`,
+	},
+	{
+		Key: ExtKeySimplesActivity,
+		Name: i18n.String{
+			i18n.EN: "Simples Nacional Activity Code",
+			i18n.PT: "Código de Atividade do Simples Nacional",
+		},
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				The Simples Nacional activity an item falls under, used to calculate the IBS and CBS
+				of suppliers opting for the Simples Nacional or with a pending option.
+
+				Maps to the ~cAtivSN~ field in the NF-e and NFC-e layout.
+			`),
+		},
+		Values: []*cbc.Definition{
+			{
+				Code: "01",
+				Name: i18n.String{
+					i18n.EN: "Resale of goods, and sale of goods manufactured by the taxpayer - Annex I",
+					i18n.PT: "Revenda de mercadorias, venda de mercadorias industrializadas pelo contribuinte - Anexo I",
+				},
+			},
+			{
+				Code: "02",
+				Name: i18n.String{
+					i18n.EN: "Operations with other tangible goods, not subject to ICMS - Annex I",
+					i18n.PT: "Operações com os demais bens materiais, sem incidência de ICMS - Anexo I",
+				},
+			},
+			{
+				Code: "03",
+				Name: i18n.String{
+					i18n.EN: "Sale of goods manufactured by the taxpayer, with incentivised manufacturing in the Manaus Free Trade Zone - Annex II",
+					i18n.PT: "Venda de mercadorias industrializadas pelo contribuinte, com industrialização incentivada na Zona Franca de Manaus - Anexo II",
+				},
+			},
+			{
+				Code: "04",
+				Name: i18n.String{
+					i18n.EN: "Operations with other tangible goods, with incentivised manufacturing in the Manaus Free Trade Zone, not subject to ICMS - Annex II",
+					i18n.PT: "Operações com os demais bens materiais, com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS - Anexo II",
+				},
+			},
+			{
+				Code: "90",
+				Name: i18n.String{
+					i18n.EN: "Non-taxed operations",
+					i18n.PT: "Operações não tributáveis",
+				},
+			},
+		},
+		Sources: []*cbc.Source{
+			{
+				Title: i18n.String{
+					i18n.EN: "Technical Note 2026.005 v1.01 - Tax Reform - Simples Nacional",
+					i18n.PT: "Nota Técnica 2026.005 v1.01 - Reforma Tributária - Simples Nacional",
+				},
+				URL:         "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=zSgnErINMF8=",
 				ContentType: "application/pdf",
 			},
 		},

@@ -11,7 +11,7 @@
   },
   "series": "1",
   "code": "2049",
-  "issue_date": "2024-11-20",
+  "issue_date": "2026-12-28",
   "currency": "BRL",
   "supplier": {
     "name": "Indústria de Móveis Horizonte S.A.",
@@ -86,7 +86,11 @@
           }
         ],
         "price": "450.00",
-        "unit": "piece"
+        "unit": "piece",
+        "ext": {
+          "br-nfe-tax-status": "000",
+          "br-nfe-tax-class": "000001"
+        }
       },
       "taxes": [
         {
