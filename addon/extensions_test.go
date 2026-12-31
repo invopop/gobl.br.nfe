@@ -71,8 +71,8 @@ func TestOperationTypeExtension(t *testing.T) {
 func TestCreditNoteTypeExtension(t *testing.T) {
 	def := addonExtension(t, addon.ExtKeyCreditNoteType)
 
-	// All five credit-note type codes (01..05) must resolve to a value name.
-	for _, code := range []cbc.Code{"01", "02", "03", "04", "05"} {
+	// All six credit-note type codes (01..06) must resolve to a value name.
+	for _, code := range []cbc.Code{"01", "02", "03", "04", "05", "06"} {
 		t.Run(code.String(), func(t *testing.T) {
 			cd := def.CodeDef(code)
 			require.NotNil(t, cd, "credit-note-type code %q must resolve", code)
@@ -80,14 +80,14 @@ func TestCreditNoteTypeExtension(t *testing.T) {
 		})
 	}
 	assert.Equal(t, "Penalty and interest", def.CodeDef("01").Name[i18n.EN])
-	assert.Nil(t, def.CodeDef("06"), "credit-note-type 06 must not exist")
+	assert.Nil(t, def.CodeDef("07"), "credit-note-type 07 must not exist")
 }
 
 func TestDebitNoteTypeExtension(t *testing.T) {
 	def := addonExtension(t, addon.ExtKeyDebitNoteType)
 
-	// All eight debit-note type codes (01..08) must resolve to a value name.
-	for _, code := range []cbc.Code{"01", "02", "03", "04", "05", "06", "07", "08"} {
+	// All nine debit-note type codes (01..09) must resolve to a value name.
+	for _, code := range []cbc.Code{"01", "02", "03", "04", "05", "06", "07", "08", "09"} {
 		t.Run(code.String(), func(t *testing.T) {
 			cd := def.CodeDef(code)
 			require.NotNil(t, cd, "debit-note-type code %q must resolve", code)
@@ -95,5 +95,5 @@ func TestDebitNoteTypeExtension(t *testing.T) {
 		})
 	}
 	assert.Equal(t, "Transfer of credits from Cooperatives", def.CodeDef("01").Name[i18n.EN])
-	assert.Nil(t, def.CodeDef("09"), "debit-note-type 09 must not exist")
+	assert.Nil(t, def.CodeDef("10"), "debit-note-type 10 must not exist")
 }

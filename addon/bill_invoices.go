@@ -333,6 +333,17 @@ func billInvoiceRules() *rules.Set {
 				),
 			),
 		),
+		// Lines: ICMS, except on credit and debit notes
+		rules.When(
+			is.Func("invoice not credit or debit note", invoiceNotCreditOrDebitNote),
+			rules.Field("lines",
+				rules.Each(
+					rules.Assert("55", "line taxes must include the ICMS category",
+						bill.RequireLineTaxCategory(br.TaxCategoryICMS),
+					),
+				),
+			),
+		),
 		// Rules specific to suppliers under normal regime
 		rules.When(
 			is.Func("supplier under normal regime", supplierInNormalRegime),
@@ -377,6 +388,13 @@ func invoiceIsNFe(val any) bool {
 func invoiceIsNFCe(val any) bool {
 	inv, ok := val.(*bill.Invoice)
 	return ok && inv != nil && inv.Tax != nil && modelIsNFCe(inv.Tax.Ext)
+}
+
+// invoiceNotCreditOrDebitNote checks if the invoice's purpose is neither a credit
+// nor a debit note.
+func invoiceNotCreditOrDebitNote(val any) bool {
+	inv, ok := val.(*bill.Invoice)
+	return ok && inv != nil && !inv.Tax.GetExt(ExtKeyPurpose).In(PurposeCreditNote, PurposeDebitNote)
 }
 
 // partyStateRegIndIs returns a tester that matches a party whose state registration

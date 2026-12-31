@@ -40,7 +40,6 @@ func init() {
 		rules.GOBL.Add("BR-NFE"),
 		is.InContext(tax.AddonIn(V4)),
 		billInvoiceRules(),
-		billLineRules(),
 		taxComboRules(),
 		identityRules(),
 		orgItemRules(),

@@ -24,6 +24,7 @@ const (
 	ExtKeyTaxStatus       = "br-nfe-tax-status"
 	ExtKeyTaxClass        = "br-nfe-tax-class"
 	ExtKeySimplesActivity = "br-nfe-simples-activity"
+	ExtKeyIBSCBSRegime    = "br-nfe-ibscbs-regime"
 	ExtKeyPurpose         = "br-nfe-purpose"
 	ExtKeyOperationType   = "br-nfe-operation-type"
 	ExtKeyCreditNoteType  = "br-nfe-credit-note-type"
@@ -1604,6 +1605,62 @@ var extensions = []*cbc.Definition{
 		},
 	},
 	{
+		Key: ExtKeyIBSCBSRegime,
+		Name: i18n.String{
+			i18n.EN: "IBS/CBS Assessment Regime",
+			i18n.PT: "Tipo de Regime de Apuração do IBS e da CBS",
+		},
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				The IBS and CBS assessment regime of a supplier opting for the Simples Nacional
+				with the regular IBS/CBS regime, or under the normal regime with a pending
+				Simples Nacional option. Not set in other cases.
+
+				Maps to the ~tpRegimeIBSCBS~ field in the NF-e and NFC-e layout.
+			`),
+		},
+		Values: []*cbc.Definition{
+			{
+				Code: "1",
+				Name: i18n.String{
+					i18n.EN: "Simples Nacional with the regular IBS/CBS regime",
+					i18n.PT: "Contribuinte do Simples Nacional com opção pelo regime regular do IBS e da CBS",
+				},
+			},
+			{
+				Code: "2",
+				Name: i18n.String{
+					i18n.EN: "Normal regime with a pending Simples Nacional option, without the regular IBS/CBS regime",
+					i18n.PT: "Contribuinte do Regime Normal com opção pendente pelo Simples Nacional, sem regime regular do IBS e da CBS",
+				},
+			},
+			{
+				Code: "3",
+				Name: i18n.String{
+					i18n.EN: "Normal regime with a pending Simples Nacional option exceeding the gross revenue sublimit, without the regular IBS/CBS regime",
+					i18n.PT: "Contribuinte do Regime Normal com opção pendente pelo Simples Nacional, excesso sublimite de receita bruta, sem regime regular do IBS e da CBS",
+				},
+			},
+			{
+				Code: "4",
+				Name: i18n.String{
+					i18n.EN: "Normal regime with a pending Simples Nacional option, with the regular IBS/CBS regime",
+					i18n.PT: "Contribuinte do Regime Normal com opção pendente pelo Simples Nacional, com regime regular do IBS e da CBS",
+				},
+			},
+		},
+		Sources: []*cbc.Source{
+			{
+				Title: i18n.String{
+					i18n.EN: "Technical Note 2026.005 v1.01 - Tax Reform - Simples Nacional",
+					i18n.PT: "Nota Técnica 2026.005 v1.01 - Reforma Tributária - Simples Nacional",
+				},
+				URL:         "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=zSgnErINMF8=",
+				ContentType: "application/pdf",
+			},
+		},
+	},
+	{
 		Key: ExtKeyPurpose,
 		Name: i18n.String{
 			i18n.EN: "Purpose Code",
@@ -1766,6 +1823,13 @@ var extensions = []*cbc.Definition{
 					i18n.PT: "Transferência de crédito na sucessão",
 				},
 			},
+			{
+				Code: "06",
+				Name: i18n.String{
+					i18n.EN: "Return on partial refusal at delivery",
+					i18n.PT: "Retorno por recusa parcial na entrega",
+				},
+			},
 		},
 		Sources: []*cbc.Source{
 			{
@@ -1845,6 +1909,13 @@ var extensions = []*cbc.Definition{
 				Name: i18n.String{
 					i18n.EN: "Exit from Simples Nacional",
 					i18n.PT: "Desenquadramento do Simples Nacional",
+				},
+			},
+			{
+				Code: "09",
+				Name: i18n.String{
+					i18n.EN: "Return on partial refusal at delivery (issued by the recipient)",
+					i18n.PT: "Retorno por recusa parcial na entrega (emitida pelo destinatário)",
 				},
 			},
 		},

@@ -165,6 +165,53 @@ func TestInvoicesValidation(t *testing.T) {
 	})
 }
 
+func TestLineTaxesValidation(t *testing.T) {
+	withoutTax := func(inv *bill.Invoice, cat cbc.Code) {
+		var ts tax.Set
+		for _, c := range inv.Lines[0].Taxes {
+			if c.Category != cat {
+				ts = append(ts, c)
+			}
+		}
+		inv.Lines[0].Taxes = ts
+	}
+
+	t.Run("requires ICMS", func(t *testing.T) {
+		inv := validCalculatedInvoice(t)
+		withoutTax(inv, br.TaxCategoryICMS)
+		err := rules.Validate(inv)
+		assert.ErrorContains(t, err, "line taxes must include the ICMS category")
+	})
+
+	t.Run("does not require PIS and COFINS", func(t *testing.T) {
+		inv := validCalculatedInvoice(t)
+		withoutTax(inv, br.TaxCategoryPIS)
+		withoutTax(inv, br.TaxCategoryCOFINS)
+		err := rules.Validate(inv)
+		assert.NoError(t, err)
+	})
+
+	t.Run("does not require ICMS on credit notes", func(t *testing.T) {
+		inv := validCalculatedInvoice(t)
+		inv.Tax.Ext = inv.Tax.Ext.
+			Set(addon.ExtKeyPurpose, addon.PurposeCreditNote).
+			Set(addon.ExtKeyCreditNoteType, "06")
+		inv.Lines[0].Taxes = nil
+		err := rules.Validate(inv)
+		assert.NoError(t, err)
+	})
+
+	t.Run("does not require ICMS on debit notes", func(t *testing.T) {
+		inv := validCalculatedInvoice(t)
+		inv.Tax.Ext = inv.Tax.Ext.
+			Set(addon.ExtKeyPurpose, addon.PurposeDebitNote).
+			Set(addon.ExtKeyDebitNoteType, "09")
+		inv.Lines[0].Taxes = nil
+		err := rules.Validate(inv)
+		assert.NoError(t, err)
+	})
+}
+
 func TestInvoiceSeriesValidation(t *testing.T) {
 	tests := []struct {
 		series cbc.Code
@@ -215,6 +262,17 @@ func TestSupplierValidation(t *testing.T) {
 		assert.ErrorContains(t, err, "supplier name is required")
 
 		inv.Supplier.Name = "Test Company"
+		err = rules.Validate(inv)
+		assert.NoError(t, err)
+	})
+
+	t.Run("validates the supplier IBS/CBS regime code", func(t *testing.T) {
+		inv := validCalculatedInvoice(t)
+		inv.Supplier.Ext = inv.Supplier.Ext.Set(addon.ExtKeyIBSCBSRegime, "5")
+		err := rules.Validate(inv)
+		assert.ErrorContains(t, err, "'br-nfe-ibscbs-regime' extension, when set, must be a valid code")
+
+		inv.Supplier.Ext = inv.Supplier.Ext.Set(addon.ExtKeyIBSCBSRegime, "1")
 		err = rules.Validate(inv)
 		assert.NoError(t, err)
 	})
