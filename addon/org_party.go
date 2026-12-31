@@ -23,6 +23,9 @@ func orgPartyRules() *rules.Set {
 			rules.Assert("04", fmt.Sprintf("'%s' extension, when set, must be a valid code", ExtKeyStateRegInd),
 				tax.ExtensionHasValidCode(ExtKeyStateRegInd),
 			),
+			rules.Assert("05", fmt.Sprintf("'%s' extension, when set, must be a valid code", ExtKeyIBSCBSRegime),
+				tax.ExtensionHasValidCode(ExtKeyIBSCBSRegime),
+			),
 		),
 	)
 }
